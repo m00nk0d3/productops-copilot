@@ -1,0 +1,10 @@
+{
+  "manifestv2": "1.0",
+  "name": "ProductOps Copilot — Design Builder",
+  "main": "main.js",
+  "editorType": ["desktop"],
+  "id": "com.productops-copilot.designbuilder",
+  "networkAccess": {
+    "allowedOrigins": ["https://api.figma.com"]
+  }
+}
