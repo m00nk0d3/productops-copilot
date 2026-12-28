@@ -4,6 +4,7 @@
   "private": true,
   "description": "Specs-and-mockups workspace for Phase 0 (connect one source, read-only).",
   "scripts": {
-    "test": "node scripts/smoke-test.js"
+    "test": "node scripts/smoke-test.js",
+    "test:figma": "node scripts/test-figma.js"
   }
 }

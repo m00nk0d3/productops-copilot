@@ -48,6 +48,18 @@ for (const file of fs.existsSync(SCRIPTS) ? fs.readdirSync(SCRIPTS) : []) {
   }
 }
 
+// Dev-only scripts (secret + network) are intentionally excluded from the
+// offline gate. test-figma.js reads FIGMA_TOKEN and calls the Figma API; it is
+// wired to `npm run test:figma` (manual) and must never be a REQUIRED artifact.
+const DEV_ONLY = ['scripts/test-figma.js'];
+const devOnlyPresent = DEV_ONLY.every((rel) => {
+  const abs = path.join(ROOT, rel);
+  return fs.existsSync(abs) && fs.statSync(abs).isFile();
+});
+if (!devOnlyPresent) failures.push('dev-only script missing');
+const devOnlyNotRequired = !REQUIRED.some((rel) => rel === 'scripts/test-figma.js');
+if (!devOnlyNotRequired) failures.push('dev-only script must not be in REQUIRED');
+
 if (failures.length) {
   console.error(`smoke-test: ${failures.length} problem(s):`);
   for (const rel of failures) console.error(`  - ${rel}`);

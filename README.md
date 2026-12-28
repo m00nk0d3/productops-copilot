@@ -94,6 +94,12 @@ scripts/smoke-test.js              offline workspace-contract gate
 .agent/                             planner scratch (exempt, not runtime)
 ```
 
+`npm run test:figma` runs `node scripts/test-figma.js`, a dev-only, manual
+check that requires `FIGMA_TOKEN` in `.env` and network access to
+`https://api.figma.com/v1/me`. It is intentionally separate from the offline
+`npm test` gate and never part of the REQUIRED artifact list: a committed
+secret-plus-network script is wired and documented, never silently dead.
+
 **Validation.** `npm test` runs `node scripts/smoke-test.js`, a deterministic,
 offline (no network I/O) regression gate. It fails the run if any artifact it is
 responsible for is missing or renamed:
