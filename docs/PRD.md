@@ -186,7 +186,25 @@ For each advisory question: assemble the issue + its history + relevant roadmap 
 | Dashboard | 1440×900 | Advisory home | Sidebar nav; header; Build/Cut/De-risk cards; risk row. Cited ids resolve via connector. |
 | Risk detail | 800×600 | Risk assessment | Heading; gradient gauge; checked/cited item; notification row. |
 | Settings | 1024×700 | Preferences | Sidebar (Data); toggles; sliders; dropdown; Save (local action). |
+| Tips / Advisory | 1280×760 | Advisory surface | AI analyzes assembled context → prioritized, actionable, cited tips; read-only, human-approved |
 | Sources | 1280×760 | Connector mgmt | Four connectors with connect status + last synced + cited count. |
+
+## 10.6 Advisory AI behavior
+The advisory surface is an **analyzing agent**, not a search box. It:
+1. Reads the assembled context (backlog + roadmap + history + incidents) via the connectors (§4.4).
+2. **Analyzes** for delivery risk, overload, rework, and late-surfacing difficulties.
+3. Produces **prioritized, actionable tips** — each cited to a specific issue/commit/roadmap note. No generic advice.
+4. Every tip is read-only and pre-filled; the PO confirms/acts. Writes are guarded and human-approved.
+
+Examples of tips the surface produces:
+- "Marco is at 48% not-delivering risk (issue E3X11419.0 overdue 3d) — re-prioritize or reassign."
+- "Sana has 2 blocked items + 73% risk — unblock before sprint end."
+- "Priya is on track (12% risk) — keep as-is; no action."
+
+Acceptance:
+- [ ] Every tip cites a specific item (traceable in audit log).
+- [ ] Tips are prioritized (needs-attention first) and actionable.
+- [ ] Read-only; no tip triggers a write.
 
 ### 10.1 Onboarding
 Centered welcome card + email/password + Continue + SSO. No connector call until a Phase 0 source is chosen.
@@ -232,6 +250,7 @@ Four connectors with connect status, last synced, cited count. Connector contrac
 | 2026-12-28 | Phase 0 connector source = GitHub | Real repo here, real data, zero new auth | `#162` |
 | 2026-12-28 | Delivery = self-hosted desktop (Electron), not web SaaS | Privacy/enterprise headline | PRODUCT.md §12 |
 | 2026-12-28 | Mockups committed to repo as design reference (not Figma) | Image tool credential failed; repo is the reference | `docs/DESIGN-REFERENCE.md` |
+| 2026-12-28 | Advisory surface = analyzing agent (not search) | AI analyzes assembled context → prioritized, actionable, cited tips; read-only, human-approved | PRD §10.6 |
 
 ---
 
