@@ -161,17 +161,68 @@
         <aside class="side">
           <div class="brand"><span class="logo" style="width:22px;height:22px;border-radius:6px;"></span> ProductOps</div>
           <div class="nav">
-            <div class="item active">▸ Self-board</div>
-            <div class="item">♪ Cateritmers</div>
+            <div class="item active">▸ Backlog</div>
+            <div class="item">♪ Workflows</div>
             <div class="item">👥 Pagres</div>
-            <div class="item">⇀ buggless</div>
+            <div class="item">⇀ Risk</div>
             <div class="item">🎬 Desriniees</div>
             <div class="item">👥 ProketiOps</div>
           </div>
         </aside>
         <main class="main">
-          <div class="h1">ProductOps Copilot</div>
-          <div class="sub">Ustemend go iquesr & saltuues, and medis orbearhance</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><div class="h1">Backlog</div><div class="sub">12 devs · 48 active issues · grounded in GitHub history</div></div>
+            <button class="btn-primary">+ New advisory</button>
+          </div>
+          <div style="height:88px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:20px;margin-top:20px;font-size:13px;color:var(--muted);">
+            <span>Search</span> 🔍 <span style="margin-left:auto;">Filter: On track · At risk · Needs attention</span>
+          </div>
+          <div class="devs" style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
+              <span style="width:38px;height:38px;border-radius:50%;background:#ECFDF5;color:var(--build-text);display:grid;place-items:center;font-weight:700;">P</span>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;"><strong>Priya</strong><span style="font-size:12px;font-weight:600;color:var(--build-text);">🟢 On track</span></div>
+                <div style="font-size:12px;color:var(--muted);">12 issues · 8 assigned · 4 in review</div>
+              </div>
+              <div style="width:120px;">
+                <div style="height:8px;border-radius:999px;background:#E2E8F0;position:relative;"><span style="position:absolute;top:-3px;left:12%;width:8px;height:16px;border-radius:999px;background:#059669;box-shadow:0 1px 2px rgba(0,0,0,.3);"></span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 12%</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
+              <span style="width:38px;height:38px;border-radius:50%;background:#FEF3C7;color:#B45309;display:grid;place-items:center;font-weight:700;">M</span>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;"><strong>Marco</strong><span style="font-size:12px;font-weight:600;color:#B45309;">🟠 At risk</span></div>
+                <div style="font-size:12px;color:var(--muted);">8 issues · 5 assigned · 3 overdue</div>
+              </div>
+              <div style="width:120px;">
+                <div style="height:8px;border-radius:999px;background:#E2E8F0;position:relative;"><span style="position:absolute;top:-3px;left:52%;width:8px;height:16px;border-radius:999px;background:#B45309;box-shadow:0 1px 2px rgba(0,0,0,.3);"></span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 48%</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;border-color:#FECACA;">
+              <span style="width:38px;height:38px;border-radius:50%;background:#FEE2E2;color:#DC2626;display:grid;place-items:center;font-weight:700;">S</span>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;"><strong>Sana</strong><span style="font-size:12px;font-weight:600;color:#DC2626;">🔴 Needs attention</span></div>
+                <div style="font-size:12px;color:var(--muted);">5 issues · 5 assigned · 2 blocked</div>
+              </div>
+              <div style="width:120px;">
+                <div style="height:8px;border-radius:999px;background:#E2E8F0;position:relative;"><span style="position:absolute;top:-3px;left:73%;width:8px;height:16px;border-radius:999px;background:#DC2626;box-shadow:0 1px 2px rgba(0,0,0,.3);"></span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 73%</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
+              <span style="width:38px;height:38px;border-radius:50%;background:#EEF2FF;color:#4338CA;display:grid;place-items:center;font-weight:700;">D</span>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;"><strong>Devon</strong><span style="font-size:12px;font-weight:600;color:var(--build-text);">🟢 On track</span></div>
+                <div style="font-size:12px;color:var(--muted);">3 issues · 3 assigned · 0 overdue</div>
+              </div>
+              <div style="width:120px;">
+                <div style="height:8px;border-radius:999px;background:#E2E8F0;position:relative;"><span style="position:absolute;top:-3px;left:8%;width:8px;height:16px;border-radius:999px;background:#059669;box-shadow:0 1px 2px rgba(0,0,0,.3);"></span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 8%</div>
+              </div>
+            </div>
+          </div>
           <div class="cards">
             <div class="card" style="background:var(--build-bg)">
               <span class="tag" style="background:#D1FAE5;color:var(--build-text)">Build</span>
