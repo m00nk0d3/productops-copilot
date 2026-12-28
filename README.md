@@ -80,6 +80,38 @@ sources/ (pluggable connectors)
 - Agent brain: **Claude** (cloud) for grounded reasoning. Local models: design aid only, never a reasoning input.
 - Persistence: **local SQLite** cache for assembled context; secrets in `.env`, never committed.
 
+## Workspace & validation
+
+This tree is a **specs-and-mockups workspace**, not a runtime product codebase:
+specs, build-issue bodies, and Figma mockups live here; the executable
+TypeScript backend that grove builds lives in the product backend, not in this
+tree.
+
+```
+specs/ · issues/ · figma-plugin/    specs + build-issue bodies + screens
+scripts/issue-state.sh             read-issue helper (read-only)
+scripts/smoke-test.js              offline workspace-contract gate
+.agent/                             planner scratch (exempt, not runtime)
+```
+
+**Validation.** `npm test` runs `node scripts/smoke-test.js`, a deterministic,
+offline (no network I/O) regression gate. It fails the run if any artifact it is
+responsible for is missing or renamed:
+
+- `README.md`
+- `docs/DESIGN.md`
+- `docs/DESIGN-REFERENCE.md`
+- `docs/REQUIREMENTS.md`
+- `issues/INDEX.md`
+- `issues/10-github-connector.md`
+- `figma-plugin/screens/index.html`
+- `scripts/issue-state.sh`
+
+It also checks that every `scripts/*.sh` helper passes `bash -n`. No red/green
+tests and no runtime dependencies beyond this gate: the acceptance surface
+(AC1–AC5) is realized in the product backend against a configured GitHub repo,
+not in this specs tree.
+
 ## Status
 
 - Design: locked. v1 scope: defined.
