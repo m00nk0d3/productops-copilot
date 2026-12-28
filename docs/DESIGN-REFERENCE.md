@@ -34,11 +34,14 @@
 | Dashboard | `#dashboard` | 1440×900 | Advisory home | sidebar · header · Build/Cut/De-risk cards · risk row | cited to issues |
 | Risk detail | `#riskdetail` | 800×600 | Risk assessment | heading · gradient gauge · cited item · notification | cited to issue |
 | Settings | `#settings` | 1024×700 | Preferences | sidebar (Data) · toggles · sliders · dropdown · Save | real labels |
+| Sprint overview | `#sprintoverview` | 1440×900 | Sprint state + risk | goal · dates · capacity · owner/status table · per-issue risk · 62% not-delivering gauge · cited tips | cited to sprint issues |
+| Planning | `#planning` | 1280×760 | Advisory planning | intake/cuts/sequencing proposal · capacity vs committed · Approve (guarded F-7) · Add exception | read-only propose + human-approve |
+| Sources | `#sources` | 1280×760 | Connector mgmt | GitHub ● Connected · Jira ○ Pending · GitLab ○ Pending · Linear ○ Pending · cited counts | read-only, cited |
 
 ## 4. Build phase → issue → reference map
 | Phase | Scope | Screens involved | Reference |
 |---|---|---|---|
-| Phase 0 (MVP) | one source, read-only, connected; ingest backlog + roadmap + history; cited advisory surface; audit + reversible writes | Onboarding, Dashboard, Risk detail | this doc + `docs/DESIGN.md` §4 + connector spec |
+| Phase 0 (MVP) | one source, read-only, connected; ingest backlog + roadmap + history; cited advisory surface; audit + reversible writes | Onboarding, Dashboard, Sprint overview, Planning | this doc + `docs/DESIGN.md` §4 + connector spec |
 | Phase 1 | GitHub connector (Phase 1); expand sources; guarded executive writes | Dashboard, Risk detail, Settings | this doc + connector spec |
 | Phase 2 | GitLab + Linear connectors; broader distribution | all | this doc + connector spec |
 

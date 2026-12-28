@@ -184,9 +184,10 @@ For each advisory question: assemble the issue + its history + relevant roadmap 
 |---|---|---|---|
 | Onboarding | 1280×800 | Welcome + auth | email/password fields; Continue (primary, `#4F46E5`); SSO (outlined). No connector call until a Phase 0 source is chosen. |
 | Dashboard | 1440×900 | Advisory home | Sidebar nav; header; Build/Cut/De-risk cards; risk row. Cited ids resolve via connector. |
+| Sprint overview | 1440×900 | Sprint state + risk | Goal, dates, capacity, completion; owner/status table; per-issue risk; sprint-goal not-delivering gauge; cited tips |
 | Risk detail | 800×600 | Risk assessment | Heading; gradient gauge; checked/cited item; notification row. |
 | Settings | 1024×700 | Preferences | Sidebar (Data); toggles; sliders; dropdown; Save (local action). |
-| Tips / Advisory | 1280×760 | Advisory surface | AI analyzes assembled context → prioritized, actionable, cited tips; read-only, human-approved |
+| Planning | 1280×760 | Advisory planning | Propose next-sprint intake/cuts/sequencing; grounded in history+capacity; read-only propose + human-approve |
 | Sources | 1280×760 | Connector mgmt | Four connectors with connect status + last synced + cited count. |
 
 ## 10.6 Advisory AI behavior
