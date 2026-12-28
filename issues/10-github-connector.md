@@ -28,3 +28,4 @@ Wire the GitHub connector onto the shared issue abstraction (`docs/DESIGN.md` §
 
 ## Notes
 - Phase 0 uses this single source first. GitLab + Linear deferred to Phase 2. See `issues/01-dashboard.md` (cited ids resolve through this connector).
+- **Handed to grove (Phase 0 connector build).** Read `issues/INDEX.md` for build order. Specs per `docs/PRD.md` §10 + `docs/DESIGN-REFERENCE.md` §3; mockups per `figma-plugin/screens/index.html`. Do not build the app shell — build the connector that feeds the existing screens.
