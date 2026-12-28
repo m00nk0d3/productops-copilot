@@ -50,6 +50,14 @@ sources/ (pluggable connectors)
 - **Context assembly:** for each advisory question, assemble the issue + its history + relevant roadmap note + past incidents on that dependency.
 - **Guardrails:** read-only connectors; reversible, logged changes; auditable advice.
 
+## Delivery model
+
+- **Chosen: self-hosted desktop (Electron) first.** Not web SaaS.
+- **Product core = hosted advisory engine.** Reads Jira/GitHub/GitLab/Linear, assembles grounded context, advises. Runs on a hosted backend.
+- **User sits in a local desktop shell.** Data stays on their machine → privacy/enterprise headline.
+- **grove builds the backend engine, not the desktop wrapper.** Electron wraps the same hosted service; it does not remove the service from the data plane.
+- **Web SaaS deferred** to a later privacy-tier decision; not the v1 delivery.
+
 ## MVP scope (Phase 0)
 
 1. Connect one source (source TBD) — read-only.
@@ -64,7 +72,16 @@ sources/ (pluggable connectors)
 - **Distribution is a product feature.** No warm first customer, so the product must earn its first user through onboarding, a demoable aha, a clear free tier, and read-only trust.
 - **Trust as the headline.** "Anyone can connect, read-only, cite every claim" is the selling point.
 
+## Stack
+
+- Desktop shell: **Electron** (Chromium + Node), self-hosted. Tauri deferred.
+- UI + backend: **TypeScript + Vite**; Node backend for connectors.
+- Backend host: **hosted advisory engine** (the product core). Runs on a cloud backend; user accesses via local desktop shell.
+- Agent brain: **Claude** (cloud) for grounded reasoning. Local models: design aid only, never a reasoning input.
+- Persistence: **local SQLite** cache for assembled context; secrets in `.env`, never committed.
+
 ## Status
 
 - Design: locked. v1 scope: defined.
 - Open decision: choose the Phase 0 source; global positioning set.
+- Delivery model: self-hosted desktop (Electron), not web SaaS.
