@@ -25,7 +25,17 @@ A read-only, certified-architect-grade agent that reads a Product Owner's actual
 
 Phase 0 uses a single source for the first paying Product Owner; additional connectors are added as pluggable adapters onto the shared normalization layer.
 
-## Architecture
+## Three-layer architecture
+
+| Layer | Owner | Role |
+|---|---|---|
+| Planner / designer | Ornith (planning agent) | Specs, architecture, requirements, tickets, design docs. Cheap, iterative. |
+| Dev executor runtime | grove (CLI) | Runs agent workflows (imp/review/address/ci/resolve/clean) via Sandcastle + Herdr. Executes what the plan says. |
+| Product backend | ProductOps Copilot TS service | The advisory agent over Jira/GitHub/GitLab/Linear. Runs on its own backend, not grove. |
+
+- **ProductOps Copilot is not a grove workflow.** It is its own TS backend product (advisory agent over issue trackers). Grove builds the backend; it does not *be* the product.
+- **Specs are grove-ready / executable.** Every design decision is precise enough that grove can execute it without babysitting. Garbage-in-garbage-out: handoff quality is the real skill.
+- **Economics:** cheap planning here, real spend in grove where agent work is needed.
 
 ```
 sources/ (pluggable connectors)
