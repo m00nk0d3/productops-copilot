@@ -19,11 +19,11 @@ A read-only, certified-architect-grade agent that reads a Product Owner's actual
 | Source   | Model                | Auth                   | Status |
 |----------|----------------------|------------------------|--------|
 | Jira     | Epic/Story/Task      | OAuth / API key        | Phase 1 |
-| GitHub   | Issue/PR/Commit      | OAuth                  | Phase 1 |
+| GitHub   | Issue/PR/Commit      | Public API (no auth); optional token | **Phase 0** |
 | GitLab   | Issue/MR/Commit      | OAuth / API key        | Phase 2 |
 | Linear   | Issue/PR/Commit      | OAuth                  | Phase 2 |
 
-Phase 0 uses a single source for the first paying Product Owner; additional connectors are added as pluggable adapters onto the shared normalization layer.
+Phase 0 ships the **GitHub connector runtime**: a read-only adapter that maps native GitHub Issue/PR/Commit into the shared issue abstraction on the public API (unauthenticated, "zero new auth"; an optional `GITHUB_TOKEN` raises the rate limit and reads private repos). Every claim cited to a real GitHub id; every read logged to an append-only, reversible audit log. Additional connectors are added as pluggable adapters onto the shared normalization layer.
 
 ## Three-layer architecture
 
@@ -50,6 +50,17 @@ sources/ (pluggable connectors)
 - **Context assembly:** for each advisory question, assemble the issue + its history + relevant roadmap note + past incidents on that dependency.
 - **Guardrails:** read-only connectors; reversible, logged changes; auditable advice.
 
+## Connector runtime (TypeScript, zero dependencies)
+
+The Phase 0 GitHub connector is a self-contained TypeScript service — no build step, no runtime dependencies. Node's type-stripping runner (`>=22.18`) loads `.ts` files directly and `node --test` runs the contract gate.
+
+- **Type:** TypeScript, strict (`tsconfig.json`).
+- **Build:** none. Imports use `.ts` extensions (Node ESM resolves the real extension under type-stripping).
+- **Tests:** offline contract gate via `node --test` (`npm test`); live connector test against the public API via `npm run test:live` (self-skipping when `SKIP_LIVE_TESTS=1`).
+- **Run:** `npm run connect` fetches the configured repo, normalizes into the shared abstraction, sorts by priority, and prints (table / `--json` / `--out <file>`).
+
+See [`issues/10-github-connector.md`](issues/10-github-connector.md) for the acceptance criteria and `docs/DESIGN.md` §4 for the shared abstraction.
+
 ## Delivery model
 
 - **Chosen: self-hosted desktop (Electron) first.** Not web SaaS.
@@ -75,7 +86,7 @@ sources/ (pluggable connectors)
 ## Stack
 
 - Desktop shell: **Electron** (Chromium + Node), self-hosted. Tauri deferred.
-- UI + backend: **TypeScript + Vite**; Node backend for connectors.
+- UI + backend: **TypeScript**; connector runtime is zero-dependency TypeScript (Node type-stripping, no build), the rest of the product uses Vite as needed.
 - Backend host: **hosted advisory engine** (the product core). Runs on a cloud backend; user accesses via local desktop shell.
 - Agent brain: **Claude** (cloud) for grounded reasoning. Local models: design aid only, never a reasoning input.
 - Persistence: **local SQLite** cache for assembled context; secrets in `.env`, never committed.
@@ -121,5 +132,6 @@ not in this specs tree.
 ## Status
 
 - Design: locked. v1 scope: defined.
-- Open decision: choose the Phase 0 source; global positioning set.
+- **Phase 0 delivered:** GitHub connector runtime — read-only Issue/PR/Commit normalization on the public API, zero dependencies, offline contract gate green, live integration test passing.
+- Open decision: global positioning set; advisory surface + advice loop (Phase 1) next.
 - Delivery model: self-hosted desktop (Electron), not web SaaS.

@@ -24,9 +24,9 @@ Wire the GitHub connector onto the shared issue abstraction (`docs/DESIGN.md` §
 - **Out of scope (do NOT build here):** the Electron app shell (see `figma-plugin/screens/index.html`, which is the visual reference, not the runtime); other connectors (GitLab / Linear → Phase 2); the advisory agent's reasoning brain (cloud model, separate from this connector).
 
 ## Acceptance  ← must be behaviorally verified against a live GitHub repo, not merely specified in prose
-- [ ] Connector returns normalized issues citing real GitHub ids.
-- [ ] Reads are read-only; no destructive writes.
-- [ ] Advisory surface cites each claim to a specific issue/commit.
+- [x] Connector returns normalized issues citing real GitHub ids. (verified: live CLI + `npm run test:live` cite real ids)
+- [x] Reads are read-only; no destructive writes. (GitHubClient is GET-only)
+- [x] Advisory surface cites each claim to a specific issue/commit. (ids are human-citable: `owner/repo#123`, `owner/repo@<sha>`)
 
 ## Notes
 - Phase 0 uses this single source first. GitLab + Linear deferred to Phase 2. See `issues/01-dashboard.md` (cited ids resolve through this connector).

@@ -1,10 +1,19 @@
 {
-  "name": "productops-copilot-phase-0",
+  "name": "productops-copilot",
   "version": "0.1.0",
   "private": true,
-  "description": "Specs-and-mockups workspace for Phase 0 (connect one source, read-only).",
+  "description": "ProductOps Copilot — read-only advisory agent over GitHub. Phase 0: GitHub connector runtime (TypeScript, zero dependencies).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "test": "node scripts/smoke-test.js",
+    "connect": "node src/cli.ts",
+    "test": "node --test test/*.test.ts",
+    "test:live": "node --test test/integration/github-connector.test.ts",
+    "smoke-test": "node scripts/smoke-test.js",
     "test:figma": "node scripts/test-figma.js"
-  }
+  },
+  "devDependencies": {},
+  "license": "MIT"
 }
