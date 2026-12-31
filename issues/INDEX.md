@@ -9,7 +9,7 @@
 | 1 | [`issues/01-dashboard.md`](./01-dashboard.md) | Dashboard | 0 |
 | 2 | [`issues/02-riskdetail.md`](./02-riskdetail.md) | Risk detail | 0 |
 | 3 | [`issues/03-settings.md`](./03-settings.md) | Settings | 0 |
-| 4 | [`issues/10-github-connector.md`](./10-github-connector.md) | GitHub connector | 1 |
+| 4 | [`issues/10-github-connector.md`](./10-github-connector.md) | GitHub connector | 0 |
 
 ## How grove uses these
 1. Open the issue body (front-matter + `## Build` + `## Acceptance`).
