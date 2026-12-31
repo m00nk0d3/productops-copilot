@@ -1,8 +1,10 @@
 # Product Requirements Document — ProductOps Copilot
 
-> **Authoritative product spec.** The single source of truth for requirements, architecture, connectors, screens, phasing, and acceptance. Cross-references `docs/DESIGN.md` (architecture), `docs/REQUIREMENTS.md` (functional/non-functional), and `figma-plugin/screens/index.html` (visual reference).
+> **Authoritative product spec.** The single source of truth for requirements, architecture, connectors, screens, phasing, and acceptance. Cross-references `docs/DESIGN.md` (architecture), `docs/REQUIREMENTS.md` (functional/non-functional), and `figma-plugin/screens/index.html` (visual reference — Digital Noir mockups).
 >
 > **Status:** Draft v0.1. Decisions logged in §13. Open items in §12.
+>
+> **Design direction: Digital Noir.** The UI is a dark-surface desktop app (obsidian canvas `#05070A`, near-black panels, cyan `#00F0FF` brand, amber `#FFB800` / emerald `#00E599` / rose `#FF3366` accents). The legacy light theme (`#4F46E5` indigo / `#F7F8FC` canvas) is **legacy** — no new screens or tokens build against it. Canonical reference: `figma-plugin/screens/index.html` (Digital Noir mockups) and `docs/DESIGN-REFERENCE.md` §2 (Noir tokens).
 
 ---
 
@@ -18,6 +20,15 @@ A read-only advisory agent grounded in a Product Owner's *actual* backlog histor
 - **Buyer:** any Product Owner at an offshoring / delivery firm — global, not one named customer.
 - **Motivation:** stop guessing; get cited advice grounded in real history; trust that the tool never executes on its own.
 - **Headline:** *"Anyone can connect. Read-only. Every claim is cited."*
+
+### 1.4 Design direction — Digital Noir
+- **Surface:** dark desktop app. Canvas `#05070A` (obsidian 950); panels `#0A0E14`–`#151D29`; borders/dividers `#1F2A3B`.
+- **Brand:** cyan `#00F0FF` primary (buttons, active nav, logo glow). Logo carries a subtle cyan emission.
+- **Accents (semantic):** emerald `#00E599` = build / on-track; amber `#FFB800` = warning / at-risk / de-risk; rose `#FF3366` = critical / needs-attention.
+- **Typography:** Inter for UI, JetBrains Mono for IDs, hashes, telemetry.
+- **Structure:** 4px base grid; 12px cards / 999px buttons; faint cyan grid overlay on the canvas; every panel uses a `1px solid #1F2A3B` border.
+- **Contrast:** text is light (`#E2E8F0` / `#94A3B8`); the brand cyan is used sparingly so it reads as signal, not noise.
+- **Reference:** build against `figma-plugin/screens/index.html` (Noir mockups) + `docs/DESIGN-REFERENCE.md` §2 (Noir tokens). Do not reintroduce light-theme tokens.
 
 ---
 
@@ -117,6 +128,8 @@ Every read and every advisory call is logged and reversible. A PO can audit any 
 | F-7 | Guarded executive writes (later) | Writes pre-filled, human-approved; logged + reversible before enabled | 1 |
 | F-8 | Connector pluggability | New source = new adapter onto shared layer; no rewrite of others | 1 |
 | F-9 | Global positioning | Usable by any PO / offshoring firm, not one customer | 1 |
+| F-10 | Sprint risk analysis (read-only) | For a selected sprint: surface not-delivering risk (completion vs. capacity, overdue/blocked items, per-issue risk), each cited to specific items | 0 |
+| F-11 | Advisory planning (read-only propose + human-approve) | Propose next-sprint intake / cuts / sequencing grounded in history + capacity; approve triggers guarded write (Phase 1+); never auto-assigns | 1 |
 
 ### 5.1 Acceptance criteria (per screen)
 - **Onboarding:** card matches §10.1; Continue/SSO use approved copy; no connector call until a source is chosen (§12).
@@ -124,6 +137,8 @@ Every read and every advisory call is logged and reversible. A PO can audit any 
 - **Risk detail:** gauge + cited item match §10.3; cited id maps to a real item once connector loads.
 - **Settings:** sidebar + toggles/sliders/dropdown/Save match §10.4; Save is a local action.
 - **Sources (connector mgmt):** four connectors listed with connect status + last synced + cited count (§10.5).
+- **Sprint overview:** goal, dates, capacity, completion; owner/status table; per-issue risk; not-delivering gauge (rose `#FF3366`) + cited tips (§10).
+- **Planning:** proposed next-sprint intake / cuts / sequencing, grounded in history + capacity, read-only propose + human-approve (§10).
 
 ---
 
@@ -182,13 +197,13 @@ For each advisory question: assemble the issue + its history + relevant roadmap 
 
 | Screen | Size | Purpose | Key controls / behavior |
 |---|---|---|---|
-| Onboarding | 1280×800 | Welcome + auth | email/password fields; Continue (primary, `#4F46E5`); SSO (outlined). No connector call until a Phase 0 source is chosen. |
-| Dashboard | 1440×900 | Advisory home | Sidebar nav; header; Build/Cut/De-risk cards; risk row. Cited ids resolve via connector. |
-| Sprint overview | 1440×900 | Sprint state + risk | Goal, dates, capacity, completion; owner/status table; per-issue risk; sprint-goal not-delivering gauge; cited tips |
-| Risk detail | 800×600 | Risk assessment | Heading; gradient gauge; checked/cited item; notification row. |
-| Settings | 1024×700 | Preferences | Sidebar (Data); toggles; sliders; dropdown; Save (local action). |
+| Onboarding | 1280×800 | Welcome + auth | email/password fields; Continue (primary, solid brand `#00F0FF`, dark surface); SSO (outlined, dark). No connector call until a Phase 0 source is chosen. |
+| Dashboard | 1440×900 | Advisory home | Dark obsidian sidebar `#0F151E`; header; Build/Cut/De-risk cards on dark panels; per-dev risk; bottom risk row. Cited ids resolve via connector. |
+| Sprint overview | 1440×900 | Sprint state + risk | Goal, dates, capacity, completion; owner/status table; per-issue risk; sprint-goal not-delivering gauge (rose `#FF3366`); cited tips |
+| Risk detail | 800×600 | Risk assessment | Dark `#0A0E14` background, 40px padding: heading, gradient gauge, checked/cited item, notification row. |
+| Settings | 1024×700 | Preferences | Dark obsidian sidebar (Data); toggles; sliders; dropdown; Save (local action). |
 | Planning | 1280×760 | Advisory planning | Propose next-sprint intake/cuts/sequencing; grounded in history+capacity; read-only propose + human-approve |
-| Sources | 1280×760 | Connector mgmt | Four connectors with connect status + last synced + cited count. |
+| Sources | 1280×760 | Connector mgmt | Four connectors with connect status + last synced + cited count; connected source glows brand cyan. |
 
 ## 10.6 Advisory AI behavior
 The advisory surface is an **analyzing agent**, not a search box. It:
@@ -211,10 +226,10 @@ Acceptance:
 Centered welcome card + email/password + Continue + SSO. No connector call until a Phase 0 source is chosen.
 
 ### 10.2 Dashboard
-`grid 240px 1fr`: sidebar (`#F1F5F9`, active "Self-board"), header, three cards (Build/Cut/De-risk), bottom risk row.
+`grid 240px 1fr`: dark obsidian sidebar (`#0F151E`, active "Self-board" glows brand cyan), header, three cards (Build/Cut/De-risk), bottom risk row.
 
 ### 10.3 Risk detail
-`background #fff`, 40px padding: heading, gradient gauge, checked item, notification.
+`background #0A0E14`, 40px padding: heading, gradient gauge, checked item, notification.
 
 ### 10.4 Settings
 `grid 240px 1fr`: sidebar (Data active), panel with two toggles, two sliders, dropdown, Save button.

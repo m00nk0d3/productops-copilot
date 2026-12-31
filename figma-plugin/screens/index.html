@@ -1,83 +1,102 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ProductOps Copilot — Design Screens</title>
 <style>
   :root {
-    --brand: #4F46E5;
-    --ink: #0F172A;
-    --muted: #64748B;
-    --border: #E2E8F0;
-    --bg: #F7F8FC;
-    --build-bg: #ECFDF5;
-    --build-text: #059669;
-    --cut-bg: #F8FAFC;
-    --derisk-bg: #EFF6FF;
-    --derisk-text: #2563EB;
+    /* Digital Noir — canonical design tokens (replaces legacy light tokens) */
+    --brand: #00F0FF;
+    --brand-dim: #00B8CC;
+    --ink: #E2E8F0;
+    --muted: #94A3B8;
+    --muted2: #64748B;
+    --border: #1F2A3B;
+    --bg: #05070A;
+    --panel: #0A0E14;
+    --panel2: #0F151E;
+    --panel3: #151D29;
+    --build-bg: #0F151E;
+    --build-text: #00E599;
+    --cut-bg: #0F151E;
+    --derisk-bg: #0F151E;
+    --derisk-text: #FFB800;
+    --rose: #FF3366;
+    --amber: #FFB800;
+    --emerald: #00E599;
+    --cyan: #00F0FF;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #0B1020;
+    background: var(--bg);
     color: var(--ink);
   }
-  .stage { padding: 40px 24px; display: flex; flex-direction: column; gap: 48px; }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .stage { padding: 40px 24px; display: flex; flex-direction: column; gap: 48px; position: relative; z-index: 1; }
   .screen {
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 18px 48px rgba(0,0,0,.35);
-    background: var(--bg);
+    box-shadow: 0 18px 48px rgba(0,0,0,.6);
+    background: var(--panel);
   }
   .cap {
     max-width: 1400px; margin: 0 auto 12px; padding: 0 12px;
-    color: #94A3B8; font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
   }
 
   /* ---------- shared chrome ---------- */
   .topbar {
     height: 72px; display: flex; align-items: center; gap: 20px;
-    padding: 0 28px; background: #fff; border-bottom: 1px solid var(--border);
+    padding: 0 28px; background: var(--panel); border-bottom: 1px solid var(--border);
   }
-  .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; color: var(--ink); }
   .logo { width: 26px; height: 26px; border-radius: 8px;
-    background: linear-gradient(135deg, #4F46E5, #22D3EE); }
+    background: linear-gradient(135deg, var(--brand), var(--cyan));
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.4); }
   .search { margin-left: auto; display: flex; align-items: center; gap: 8px;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
     padding: 8px 14px; color: var(--muted); font-size: 14px; }
-  .avatar { width: 34px; height: 34px; border-radius: 50%; background: #E5E7EB; color: var(--muted);
-    display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--panel2); color: var(--muted);
+    display: grid; place-items: center; font-weight: 700; font-size: 14px; border: 1px solid var(--border); }
 
   /* ---------- Onboarding ---------- */
   #onboarding { width: 1280px; height: 800px; }
   .ob-card { position: relative; margin: 64px auto 0; width: 1088px; height: 560px;
-    background: #fff; border-radius: 20px; padding: 48px; }
-  .ob-hero { font-size: 40px; font-weight: 800; margin: 8px 0 4px; }
+    background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 48px; }
+  .ob-hero { font-size: 40px; font-weight: 800; margin: 8px 0 4px; color: var(--ink); }
   .ob-sub { color: var(--muted); font-size: 18px; margin: 0 0 40px; }
   .field { display: flex; align-items: center; gap: 12px; height: 64px;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 0 16px; color: var(--muted); font-size: 16px; }
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 0 16px; color: var(--muted); font-size: 16px; }
   .field .ico { color: var(--muted); }
   .actions { display: flex; gap: 20px; margin-top: 28px; }
   .btn-primary { border: none; border-radius: 999px; padding: 16px 40px; font-size: 18px; font-weight: 600;
-    color: #fff; background: var(--brand); cursor: pointer; }
+    color: #05070A; background: var(--brand); cursor: pointer; box-shadow: 0 0 20px rgba(0,240,255,.25); }
   .btn-ghost { border: 1px solid var(--border); border-radius: 999px; padding: 16px 40px;
-    font-size: 16px; font-weight: 600; color: var(--brand); background: #fff; cursor: pointer; }
+    font-size: 16px; font-weight: 600; color: var(--brand); background: var(--panel2); cursor: pointer; }
 
   /* ---------- Dashboard ---------- */
   #dashboard { width: 1440px; height: 900px; }
   .dash { display: grid; grid-template-columns: 240px 1fr; height: 100%; }
-  .side { background: #F1F5F9; padding: 24px 18px; }
+  .side { background: var(--panel2); padding: 24px 18px; border-right: 1px solid var(--border); }
   .side .brand { color: var(--ink); margin-bottom: 24px; }
   .nav { display: flex; flex-direction: column; gap: 6px; }
   .nav .item { padding: 12px 14px; border-radius: 10px; font-size: 15px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-  .nav .item.active { background: #E0E7FF; color: var(--brand); font-weight: 600; }
+  .nav .item.active { background: rgba(0, 240, 255, 0.1); color: var(--brand); font-weight: 600; border: 1px solid rgba(0,240,255,.35); }
   .main { padding: 32px 40px; }
-  .h1 { font-size: 26px; font-weight: 700; }
+  .h1 { font-size: 26px; font-weight: 700; color: var(--ink); }
   .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
-  .card { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
   .tag { display: inline-block; font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
   .id { font-family: ui-monospace, monospace; font-size: 13px; color: var(--ink); }
   .meta { color: var(--muted); font-size: 12px; margin: 10px 0 16px; }
@@ -85,53 +104,74 @@
   .list .row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
   .list .row .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border); }
   .foot { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin: 40px 0 0; }
-  .foot .card { background: var(--bg); border-radius: 16px; padding: 20px; }
-  .foot h3 { font-size: 18px; margin: 0 0 14px; }
+  .foot .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .foot h3 { font-size: 18px; margin: 0 0 14px; color: var(--ink); }
   .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin: 0 16px 0 0; }
 
   /* ---------- Risk detail ---------- */
-  #riskdetail { width: 800px; height: 600px; background: #fff; }
-  .rd-head { font-size: 30px; font-weight: 800; padding: 40px 40px 0; }
+  #riskdetail { width: 800px; height: 600px; background: var(--panel); border: 1px solid var(--border); }
+  .rd-head { font-size: 30px; font-weight: 800; padding: 40px 40px 0; color: var(--ink); }
   .gauge { height: 44px; border-radius: 20px; background: linear-gradient(90deg,#FDE68A,#60A5FA,#C4B5FD,#FB923C);
     position: relative; margin: 24px 40px 0; }
-  .gauge .l, .gauge .r { position: absolute; top: 12px; font-size: 13px; color: var(--ink); }
+  .gauge .l, .gauge .r { position: absolute; top: 12px; font-size: 13px; color: var(--muted2); }
   .gauge .l { left: 40px; color: var(--build-text); }
   .gauge .r { right: 40px; }
-  .item { margin: 24px 40px 0; background: var(--bg); border-radius: 14px; padding: 20px; display: flex; align-items: center; gap: 18px; }
-  .check { width: 36px; height: 36px; border-radius: 12px; background: var(--brand); color: #fff;
-    display: grid; place-items: center; font-size: 20px; font-weight: 800; }
-  .item .p { font-size: 16px; font-weight: 600; }
+  .item { margin: 24px 40px 0; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; align-items: center; gap: 18px; }
+  .check { width: 36px; height: 36px; border-radius: 12px; background: var(--brand); color: #05070A;
+    display: grid; place-items: center; font-size: 20px; font-weight: 800; box-shadow: 0 0 14px rgba(0,240,255,.4); }
+  .item .p { font-size: 16px; font-weight: 600; color: var(--ink); }
   .item .n { color: var(--muted); font-size: 13px; margin-top: 4px; }
-  .notif { margin: 20px 40px 0; background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px;
+  .notif { margin: 20px 40px 0; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
   .bell { color: var(--brand); font-size: 18px; }
 
   /* ---------- Settings ---------- */
   #settings { width: 1024px; height: 700px; }
   .set { display: grid; grid-template-columns: 240px 1fr; height: 100%; }
-  .set .side { background: #F1F5F9; padding: 24px 18px; }
+  .set .side { background: var(--panel2); padding: 24px 18px; border-right: 1px solid var(--border); }
   .set .side .brand { color: var(--ink); margin-bottom: 24px; font-size: 15px; }
   .set .nav .item { padding: 12px 14px; border-radius: 10px; font-size: 15px; color: var(--muted); }
-  .set .nav .item.active { background: #E0E7FF; color: var(--brand); font-weight: 600; }
-  .panel { background: #fff; padding: 40px; }
-  .ptitle { font-size: 28px; font-weight: 700; }
+  .set .nav .item.active { background: rgba(0, 240, 255, 0.1); color: var(--brand); font-weight: 600; border: 1px solid rgba(0,240,255,.35); }
+  .panel { background: var(--panel); padding: 40px; border: 1px solid var(--border); }
+  .ptitle { font-size: 28px; font-weight: 700; color: var(--ink); }
   .psub { color: var(--muted); font-size: 14px; margin: 8px 0 32px; }
   .row { display: flex; align-items: center; justify-content: space-between; padding: 18px 0;
     border-bottom: 1px solid var(--border); }
   .row:last-child { border-bottom: none; }
   .row .lbl { font-size: 15px; color: var(--ink); }
-  .switch { width: 52px; height: 28px; border-radius: 999px; background: var(--brand); position: relative; cursor: pointer; }
+  .switch { width: 52px; height: 28px; border-radius: 999px; background: var(--brand); position: relative; cursor: pointer; box-shadow: 0 0 12px rgba(0,240,255,.35); }
   .switch::after { content: ""; position: absolute; top: 3px; left: 29px; width: 22px; height: 22px;
-    border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    border-radius: 50%; background: #05070A; box-shadow: 0 0 4px rgba(0,0,0,.6); }
   .slider { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 18px 0;
     border-bottom: 1px solid var(--border); }
   .slider .k { font-size: 15px; color: var(--ink); }
-  .track { height: 8px; border-radius: 999px; background: #E2E8F0; position: relative; }
+  .track { height: 8px; border-radius: 999px; background: var(--panel3); position: relative; }
   .track::after { content: ""; position: absolute; top: -3px; left: 42%; width: 8px; height: 16px;
-    border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    border-radius: 999px; background: var(--brand); box-shadow: 0 0 6px rgba(0,240,255,.5); }
   .save { margin-top: 32px; }
   .save button { border: none; border-radius: 10px; padding: 14px 32px; font-size: 15px; font-weight: 600;
-    color: #fff; background: var(--brand); cursor: pointer; }
+    color: #05070A; background: var(--brand); cursor: pointer; box-shadow: 0 0 16px rgba(0,240,255,.25); }
+
+  /* ---------- Sources ---------- */
+  #sources .card { background: var(--panel2); border: 1px solid var(--border); }
+  #sources .card.connected { background: rgba(0, 240, 255, 0.06); border-color: rgba(0,240,255,.4); }
+
+  /* ---------- Sprint overview ---------- */
+  #sprintoverview { width: 1440px; height: 900px; }
+  .devs { display: flex; flex-direction: column; gap: 10px; }
+  .dev-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 14px; }
+  .dev-card .avatar { width: 38px; height: 38px; }
+  .dev-card .riskbar { position: relative; }
+  .dev-card .riskbar .track { position: absolute; top: -6px; left: 0; height: 12px; }
+  .dev-card .riskbar .fill { position: absolute; top: -6px; border-radius: 999px; }
+  .dev-card .riskpct { font-size: 12px; font-weight: 700; margin-left: 8px; }
+
+  /* ---------- Planning ---------- */
+  #planning { width: 1280px; height: 760px; }
+  #planning .propose-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .track-bar { height: 10px; border-radius: 999px; background: var(--panel3); position: relative; }
+  .track-bar .fill { display: block; height: 100%; border-radius: 999px; }
 </style>
 </head>
 <body>
@@ -174,70 +214,70 @@
             <div><div class="h1">Backlog</div><div class="sub">12 devs · 48 active issues · grounded in GitHub history</div></div>
             <button class="btn-primary">+ New advisory</button>
           </div>
-          <div style="height:88px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:20px;margin-top:20px;font-size:13px;color:var(--muted);">
+          <div style="height:88px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:20px;margin-top:20px;font-size:13px;color:var(--muted);">
             <span>Search</span> 🔍 <span style="margin-left:auto;">Filter: On track · At risk · Needs attention</span>
           </div>
           <div class="devs" style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
-            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
-              <span style="width:38px;height:38px;border-radius:50%;background:#ECFDF5;color:var(--build-text);display:grid;place-items:center;font-weight:700;">P</span>
+            <div class="dev-card">
+              <span class="avatar" style="background:rgba(0,237,153,.15);color:var(--build-text);">P</span>
               <div style="flex:1;">
                 <div style="display:flex;justify-content:space-between;"><strong>Priya</strong><span style="font-size:12px;font-weight:600;color:var(--build-text);">🟢 On track</span></div>
                 <div style="font-size:12px;color:var(--muted);">12 issues · 8 assigned · 4 in review</div>
               </div>
-              <div style="width:120px;">
-                <div style="height:8px;border-radius:999px;background:#E2E8F0;position:relative;"><span style="position:absolute;top:-3px;left:12%;width:8px;height:16px;border-radius:999px;background:#059669;box-shadow:0 1px 2px rgba(0,0,0,.3);"></span></div>
-                <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 12%</div>
+              <div class="riskbar" style="width:120px;">
+                <div class="track"><span class="fill" style="position:absolute;top:-6px;left:12%;width:8px;height:16px;border-radius:999px;background:var(--build-text);"></span></div>
+                <div class="riskpct" style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 12%</div>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
-              <span style="width:38px;height:38px;border-radius:50%;background:#FEF3C7;color:#B45309;display:grid;place-items:center;font-weight:700;">M</span>
+            <div class="dev-card">
+              <span class="avatar" style="background:rgba(255,184,0,.15);color:var(--amber);">M</span>
               <div style="flex:1;">
-                <div style="display:flex;justify-content:space-between;"><strong>Marco</strong><span style="font-size:12px;font-weight:600;color:#B45309;">🟠 At risk</span></div>
+                <div style="display:flex;justify-content:space-between;"><strong>Marco</strong><span style="font-size:12px;font-weight:600;color:var(--amber);">🟠 At risk</span></div>
                 <div style="font-size:12px;color:var(--muted);">8 issues · 5 assigned · 3 overdue</div>
               </div>
-              <div style="width:120px;">
-                <div style="height:8px;border-radius:999px;background:#E2E8F0;position:relative;"><span style="position:absolute;top:-3px;left:52%;width:8px;height:16px;border-radius:999px;background:#B45309;box-shadow:0 1px 2px rgba(0,0,0,.3);"></span></div>
-                <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 48%</div>
+              <div class="riskbar" style="width:120px;">
+                <div class="track"><span class="fill" style="position:absolute;top:-6px;left:52%;width:8px;height:16px;border-radius:999px;background:var(--amber);"></span></div>
+                <div class="riskpct" style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 48%</div>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;border-color:#FECACA;">
-              <span style="width:38px;height:38px;border-radius:50%;background:#FEE2E2;color:#DC2626;display:grid;place-items:center;font-weight:700;">S</span>
+            <div class="dev-card" style="border-color:rgba(255,51,102,.4);">
+              <span class="avatar" style="background:rgba(255,51,102,.15);color:var(--rose);">S</span>
               <div style="flex:1;">
-                <div style="display:flex;justify-content:space-between;"><strong>Sana</strong><span style="font-size:12px;font-weight:600;color:#DC2626;">🔴 Needs attention</span></div>
+                <div style="display:flex;justify-content:space-between;"><strong>Sana</strong><span style="font-size:12px;font-weight:600;color:var(--rose);">🔴 Needs attention</span></div>
                 <div style="font-size:12px;color:var(--muted);">5 issues · 5 assigned · 2 blocked</div>
               </div>
-              <div style="width:120px;">
-                <div style="height:8px;border-radius:999px;background:#E2E8F0;position:relative;"><span style="position:absolute;top:-3px;left:73%;width:8px;height:16px;border-radius:999px;background:#DC2626;box-shadow:0 1px 2px rgba(0,0,0,.3);"></span></div>
-                <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 73%</div>
+              <div class="riskbar" style="width:120px;">
+                <div class="track"><span class="fill" style="position:absolute;top:-6px;left:73%;width:8px;height:16px;border-radius:999px;background:var(--rose);"></span></div>
+                <div class="riskpct" style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 73%</div>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
-              <span style="width:38px;height:38px;border-radius:50%;background:#EEF2FF;color:#4338CA;display:grid;place-items:center;font-weight:700;">D</span>
+            <div class="dev-card">
+              <span class="avatar" style="background:rgba(0,237,153,.15);color:var(--build-text);">D</span>
               <div style="flex:1;">
                 <div style="display:flex;justify-content:space-between;"><strong>Devon</strong><span style="font-size:12px;font-weight:600;color:var(--build-text);">🟢 On track</span></div>
                 <div style="font-size:12px;color:var(--muted);">3 issues · 3 assigned · 0 overdue</div>
               </div>
-              <div style="width:120px;">
-                <div style="height:8px;border-radius:999px;background:#E2E8F0;position:relative;"><span style="position:absolute;top:-3px;left:8%;width:8px;height:16px;border-radius:999px;background:#059669;box-shadow:0 1px 2px rgba(0,0,0,.3);"></span></div>
-                <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 8%</div>
+              <div class="riskbar" style="width:120px;">
+                <div class="track"><span class="fill" style="position:absolute;top:-6px;left:8%;width:8px;height:16px;border-radius:999px;background:var(--build-text);"></span></div>
+                <div class="riskpct" style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">Risk 8%</div>
               </div>
             </div>
           </div>
           <div class="cards">
-            <div class="card" style="background:var(--build-bg)">
-              <span class="tag" style="background:#D1FAE5;color:var(--build-text)">Build</span>
+            <div class="card" style="background:var(--build-bg);">
+              <span class="tag" style="background:rgba(0,237,153,.15);color:var(--build-text);border:1px solid rgba(0,237,153,.35);">Build</span>
               <div class="id">E33 X711 13</div>
               <div class="meta">202 4:01 101, 1931 44 5541</div>
               <div class="list"><div class="row"><span class="dot"></span>13 18712094938</div><div class="row"><span class="dot"></span>13 X7013H79320</div><div class="row"><span class="dot"></span>13 47M125234685</div></div>
             </div>
-            <div class="card" style="background:var(--cut-bg)">
-              <span class="tag" style="background:#F1F5F9;color:var(--muted)">Cut</span>
+            <div class="card" style="background:var(--cut-bg);">
+              <span class="tag" style="background:var(--panel3);color:var(--muted);border:1px solid var(--border);">Cut</span>
               <div class="id">E3X11419.0</div>
               <div class="meta">6Q2 466 101, 1931 25</div>
               <div class="list"><div class="row"><span class="dot"></span>$0227,291707365</div><div class="row"><span class="dot"></span>89120228842911</div><div class="row"><span class="dot"></span>8616401638964</div></div>
             </div>
-            <div class="card" style="background:var(--derisk-bg)">
-              <span class="tag" style="background:#DBEAFE;color:var(--derisk-text)">De-risk</span>
+            <div class="card" style="background:var(--derisk-bg);">
+              <span class="tag" style="background:rgba(255,184,0,.15);color:var(--derisk-text);border:1px solid rgba(255,184,0,.35);">De-risk</span>
               <div class="id">114TK8764</div>
               <div class="meta">202 46.5 101, 2.6 5708055</div>
               <div class="list"><div class="row"><span class="dot"></span>13 43236719</div><div class="row"><span class="dot"></span>33X4510411</div><div class="row"><span class="dot"></span>27X8523401</div></div>
@@ -245,7 +285,7 @@
           </div>
           <div class="foot">
             <div class="card"><h3>What's likely to break</h3><div class="pill">⚠ Quiento begince jirfert ecode</div><div class="pill">⚠ evomendento inits recods</div></div>
-            <div class="card"><h3>sushgstres (Zourty)</h3><div style="height:52px;background:linear-gradient(90deg,#34D399,#2563EB);border-radius:6px;margin-top:8px;"></div></div>
+            <div class="card"><h3>sushgstres (Zourty)</h3><div style="height:52px;background:linear-gradient(90deg,var(--build-text),var(--amber));border-radius:6px;margin-top:8px;"></div></div>
           </div>
         </main>
       </div>
@@ -298,28 +338,28 @@
         <div class="h1">Connected sources</div>
         <div class="sub">Read-only connectors. Every claim cited to a specific item.</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;">
-          <div class="card" style="background:var(--derisk-bg)">
+          <div class="card connected">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span style="font-weight:700;color:var(--ink)">GitHub</span>
               <span style="font-size:12px;color:var(--build-text);font-weight:600;">● Connected</span>
             </div>
             <div class="meta">productops-copilot · 1,284 issues · last sync 2 min ago</div>
           </div>
-          <div class="card" style="background:#FDF2F8">
+          <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span style="font-weight:700;color:var(--ink)">Jira</span>
               <span style="font-size:12px;color:var(--muted);font-weight:600;">○ Pending</span>
             </div>
             <div class="meta">boards-1 · 0 issues · connect to add</div>
           </div>
-          <div class="card" style="background:#F0FDF4">
+          <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span style="font-weight:700;color:var(--ink)">GitLab</span>
               <span style="font-size:12px;color:var(--muted);font-weight:600;">○ Pending</span>
             </div>
             <div class="meta">group · 0 issues · connect to add</div>
           </div>
-          <div class="card" style="background:#F5F3FF">
+          <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span style="font-weight:700;color:var(--ink)">Linear</span>
               <span style="font-size:12px;color:var(--muted);font-weight:600;">○ Pending</span>
@@ -340,23 +380,29 @@
       <div style="padding:28px 40px;">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;">
           <div><div class="h1" style="font-size:24px;">Sprint 14</div><div class="sub">Dec 1–7 · 8 committed · 6.2/8 done · capacity 42h</div></div>
-          <div style="text-align:right;"><div style="font-size:13px;color:var(--muted);">Not-delivering risk</div><div style="font-size:34px;font-weight:800;color:#DC2626;margin:6px 0;">62%</div><div style="height:14px;border-radius:999px;background:linear-gradient(90deg,#34D399,#F59E0B,#DC2626);position:relative;"><span style="position:absolute;top:-6px;left:62%;width:10px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);"></span></div></div>
+          <div style="text-align:right;">
+            <div class="sub">Not-delivering risk</div>
+            <div style="font-size:34px;font-weight:800;color:var(--rose);margin:6px 0;">62%</div>
+            <div class="riskbar" style="width:220px;">
+              <div class="track"><span class="fill" style="position:absolute;top:-6px;left:62%;width:10px;height:22px;border-radius:999px;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.6);"></span></div>
+            </div>
+          </div>
         </div>
         <div class="devs" style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
-            <span style="width:38px;height:38px;border-radius:50%;background:#ECFDF5;color:var(--build-text);display:grid;place-items:center;font-weight:700;">P</span>
+          <div class="dev-card">
+            <span class="avatar" style="background:rgba(0,237,153,.15);color:var(--build-text);">P</span>
             <div style="flex:1;"><div style="display:flex;justify-content:space-between;"><strong>Priya</strong><span style="font-size:12px;font-weight:600;color:var(--build-text);">🟢 todo</span></div><div style="font-size:12px;color:var(--muted);">3 issues · 2 done · 1 in progress</div></div>
-            <span style="font-size:12px;font-weight:700;color:#059669;">12%</span>
+            <span class="riskpct" style="font-size:12px;font-weight:700;color:var(--build-text);">12%</span>
           </div>
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
-            <span style="width:38px;height:38px;border-radius:50%;background:#FEE2E2;color:#DC2626;display:grid;place-items:center;font-weight:700;">S</span>
-            <div style="flex:1;"><div style="display:flex;justify-content:space-between;"><strong>Sana</strong><span style="font-size:12px;font-weight:600;color:#DC2626;">🔴 blocked</span></div><div style="font-size:12px;color:var(--muted);">3 issues · 1 done · 2 blocked</div></div>
-            <span style="font-size:12px;font-weight:700;color:#DC2626;">73%</span>
+          <div class="dev-card">
+            <span class="avatar" style="background:rgba(255,51,102,.15);color:var(--rose);">S</span>
+            <div style="flex:1;"><div style="display:flex;justify-content:space-between;"><strong>Sana</strong><span style="font-size:12px;font-weight:600;color:var(--rose);">🔴 blocked</span></div><div style="font-size:12px;color:var(--muted);">3 issues · 1 done · 2 blocked</div></div>
+            <span class="riskpct" style="font-size:12px;font-weight:700;color:var(--rose);">73%</span>
           </div>
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:14px;">
-            <span style="width:38px;height:38px;border-radius:50%;background:#EEF2FF;color:#4338CA;display:grid;place-items:center;font-weight:700;">D</span>
-            <div style="flex:1;"><div style="display:flex;justify-content:space-between;"><strong>Devon</strong><span style="font-size:12px;font-weight:600;color:var(--build-text);">🟠 in-progress</span></div><div style="font-size:12px;color:var(--muted);">2 issues · 1 done · 1 in progress</div></div>
-            <span style="font-size:12px;font-weight:700;color:#B45309;">48%</span>
+          <div class="dev-card">
+            <span class="avatar" style="background:rgba(255,184,0,.15);color:var(--amber);">D</span>
+            <div style="flex:1;"><div style="display:flex;justify-content:space-between;"><strong>Devon</strong><span style="font-size:12px;font-weight:600;color:var(--amber);">🟠 in-progress</span></div><div style="font-size:12px;color:var(--muted);">2 issues · 1 done · 1 in progress</div></div>
+            <span class="riskpct" style="font-size:12px;font-weight:700;color:var(--amber);">48%</span>
           </div>
         </div>
       </div>
@@ -371,7 +417,7 @@
           <span style="font-size:12px;font-weight:600;color:var(--brand);">Grounded in Sprint 14 history + backlog</span>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
-          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:18px;">
+          <div class="propose-card">
             <div style="font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;">📥 Intake <span style="font-weight:600;color:var(--muted);font-size:12px;">cited</span></div>
             <div style="display:flex;flex-direction:column;gap:10px;">
               <div style="display:flex;justify-content:space-between;"><span>Take M-221 (auth flow)</span><span style="font-size:12px;color:var(--muted);">E33 X711 13</span></div>
@@ -379,15 +425,15 @@
               <div style="display:flex;justify-content:space-between;"><span>Sequence: auth → billing</span><span style="font-size:12px;color:var(--muted);">dep E33 X711 13</span></div>
             </div>
           </div>
-          <div style="background:#EFF6FF;border:1px solid var(--border);border-radius:14px;padding:18px;">
+          <div class="propose-card">
             <div style="font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;">🗓 Capacity vs committed</div>
-            <div style="height:104px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
               <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Committed</span><span style="color:var(--derisk-text);">8.0</span></div>
-              <div style="height:10px;border-radius:999px;background:#DBEAFE;"><span style="display:block;height:100%;width:70%;background:#2563EB;border-radius:999px;"></span></div>
+              <div class="track-bar"><span class="fill" style="width:70%;background:var(--derisk-text);"></span></div>
               <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Capacity</span><span style="color:var(--derisk-text);">42h</span></div>
-              <div style="height:10px;border-radius:999px;background:#DBEAFE;"><span style="display:block;height:100%;width:85%;background:#93C5FD;border-radius:999px;"></span></div>
-              <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Headroom</span><span style="color:#059669;">6.2h</span></div>
-              <div style="height:10px;border-radius:999px;background:#DBEAFE;"><span style="display:block;height:100%;width:60%;background:#34D399;border-radius:999px;"></span></div>
+              <div class="track-bar"><span class="fill" style="width:85%;background:var(--brand);"></span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Headroom</span><span style="color:var(--build-text);">6.2h</span></div>
+              <div class="track-bar"><span class="fill" style="width:60%;background:var(--amber);"></span></div>
             </div>
           </div>
         </div>

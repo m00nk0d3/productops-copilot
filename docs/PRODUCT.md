@@ -52,9 +52,9 @@ It is **its own hosted backend product**, not a grove workflow, and not web SaaS
 |---|---|---|
 | Planner / designer | Ornith (planning agent) | Specs, architecture, requirements, tickets, design docs. Cheap, iterative. |
 | Dev executor runtime | grove (CLI) | Runs agent workflows via Sandcastle + Herdr. Executes what the plan says. |
-| Product backend | ProductOps Copilot TS service | The advisory agent over the connectors. Runs on its own backend, not grove. |
+| Product backend | ProductOps Copilot TS service | The advisory agent over the connectors. **grove builds it** (as the executor when handed a build task); at runtime it runs on its own backend, never *as* grove. |
 
-Specs are grove-ready / executable. Garbage-in-garbage-out: handoff quality is the real skill. Economics: cheap planning here, real spend in grove where agent work is needed.
+Specs are grove-ready / executable. Garbage-in-garbage-out: handoff quality is the real skill. Economics: cheap planning here, real spend in grove where agent work is needed. Note on ownership: "not grove" describes the **runtime** owner (the backend runs on its own service), not the **builder** — grove builds the backend when handed a build task, but never *becomes* the product at runtime. When an issue says "handed to grove," it means grove must produce the runtime, not just re-spec it.
 
 ## 8. Positioning
 
