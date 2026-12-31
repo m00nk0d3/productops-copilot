@@ -55,8 +55,8 @@ Connectors are pluggable adapters onto this layer, not independent rewrites.
 - **Local models** are used ONLY for design-phase mockups and brainstorming.
 - The **agent brain** runs on a cloud model (Claude); it never consumes local
   model artifacts as reasoning input.
-- Local artifacts (mockups, notes) live under `docs/design/` and are not part of
-  the runtime codebase.
+- Local artifacts (mockups, notes) live under `figma-plugin/screens/` (Noir mockups)
+  and `docs/` (specs) and are not part of the runtime codebase.
 
 ## MVP scope (Phase 0)
 

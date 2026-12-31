@@ -128,6 +128,8 @@ Every read and every advisory call is logged and reversible. A PO can audit any 
 | F-7 | Guarded executive writes (later) | Writes pre-filled, human-approved; logged + reversible before enabled | 1 |
 | F-8 | Connector pluggability | New source = new adapter onto shared layer; no rewrite of others | 1 |
 | F-9 | Global positioning | Usable by any PO / offshoring firm, not one customer | 1 |
+| F-10 | Sprint risk analysis (read-only) | For a selected sprint: surface not-delivering risk (completion vs. capacity, overdue/blocked items, per-issue risk), each cited to specific items | 0 |
+| F-11 | Advisory planning (read-only propose + human-approve) | Propose next-sprint intake / cuts / sequencing grounded in history + capacity; approve triggers guarded write (Phase 1+); never auto-assigns | 1 |
 
 ### 5.1 Acceptance criteria (per screen)
 - **Onboarding:** card matches §10.1; Continue/SSO use approved copy; no connector call until a source is chosen (§12).
@@ -135,6 +137,8 @@ Every read and every advisory call is logged and reversible. A PO can audit any 
 - **Risk detail:** gauge + cited item match §10.3; cited id maps to a real item once connector loads.
 - **Settings:** sidebar + toggles/sliders/dropdown/Save match §10.4; Save is a local action.
 - **Sources (connector mgmt):** four connectors listed with connect status + last synced + cited count (§10.5).
+- **Sprint overview:** goal, dates, capacity, completion; owner/status table; per-issue risk; not-delivering gauge (rose `#FF3366`) + cited tips (§10).
+- **Planning:** proposed next-sprint intake / cuts / sequencing, grounded in history + capacity, read-only propose + human-approve (§10).
 
 ---
 

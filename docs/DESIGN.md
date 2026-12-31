@@ -60,7 +60,7 @@ sources/ (pluggable connectors)
 
 ## 5. Stack
 
-- Desktop shell: Tauri (Rust + web).
+- Desktop shell: **Electron** (Chromium + Node). Node backend hosts connectors.
 - UI + backend: TypeScript + Vite; Node backend for connectors.
 - Agent brain: cloud model (Claude).
 - Local models: design-phase aid only (mockups/brainstorming); never a reasoning input.
@@ -75,7 +75,7 @@ sources/ (pluggable connectors)
 
 ## 7. Open questions
 
-- **Phase 0 connector source:** Jira | GitHub | GitLab | Linear. — *OPEN.*
+- **Phase 0 connector source:** GitHub. — *Resolved PRD §12 Risk #1 / §13 Decision #1 (real repo, real data, zero new auth).*
 - Local-model host/version for design aid. — *OPEN.*
 - Enterprise SSO / team accounts. — *OPEN.*
 
