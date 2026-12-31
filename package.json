@@ -1,0 +1,10 @@
+{
+  "name": "productops-copilot-phase-0",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Specs-and-mockups workspace for Phase 0 (connect one source, read-only).",
+  "scripts": {
+    "test": "node scripts/smoke-test.js",
+    "test:figma": "node scripts/test-figma.js"
+  }
+}
