@@ -24,8 +24,8 @@ function sortAbstractions(items: IssueAbstraction[]): IssueAbstraction[] {
   });
 }
 
-function parseArgs(argv: string[]): { repo?: string; json: boolean; limit: number; format: 'json' | 'table'; out?: string } {
-  const args = { repo: undefined, json: false, limit: 0, format: 'table' as 'json' | 'table', out: undefined };
+function parseArgs(argv: string[]): { repo?: string; json: boolean; limit: number; format: 'json' | 'table'; out?: string; detail: boolean; issue?: string } {
+  const args = { repo: undefined, json: false, limit: 0, format: 'table' as 'json' | 'table', out: undefined, detail: false, issue: undefined };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--repo' || a === '-r') args.repo = argv[++i];
@@ -33,6 +33,8 @@ function parseArgs(argv: string[]): { repo?: string; json: boolean; limit: numbe
     else if (a === '--format') args.format = argv[++i] as 'json' | 'table';
     else if (a === '--limit') args.limit = Number(argv[++i]);
     else if (a === '--out') args.out = argv[++i];
+    else if (a === '--detail') args.detail = true;
+    else if (a === '--issue') args.issue = argv[++i];
     else if (!a.startsWith('-')) args.repo = a;
   }
   return args;
@@ -68,18 +70,28 @@ async function main(): Promise<void> {
 
   const sorted = sortAbstractions(items);
   const limited = args.limit > 0 ? sorted.slice(0, args.limit) : sorted;
-  const ids = limited.map((i) => i.id);
-  audit.read('github', ids, `connector run; ${limited.length} records normalized (read-only)`);
+  // --issue <id> narrows the run to a single record so one history can be
+  // inspected in isolation; --detail shows each record's full ordered history.
+  const scoped = args.issue ? limited.filter((i) => i.id === args.issue) : limited;
+  if (scoped.length === 0) {
+    console.error(`error: no record matches id "${args.issue ?? ''}"`);
+    process.exit(2);
+    return;
+  }
+  const ids = scoped.map((i) => i.id);
+  audit.read('github', ids, `connector run; ${scoped.length} record(s) normalized (read-only)`);
 
   if (args.out) {
     mkdirSync(join(process.cwd(), '.git', 'agent-flow'), { recursive: true });
-    console.log(`wrote ${limited.length} records to ${args.out}`);
-    writeFileSync(args.out, JSON.stringify(limited, null, 2));
+    console.log(`wrote ${scoped.length} records to ${args.out}`);
+    writeFileSync(args.out, JSON.stringify(scoped, null, 2));
   } else if (args.json) {
     // eslint-disable-next-line no-console
-    console.log(JSON.stringify(limited, null, 2));
+    console.log(JSON.stringify(scoped, null, 2));
+  } else if (args.detail) {
+    renderDetail(scoped);
   } else {
-    renderTable(limited);
+    renderTable(scoped);
   }
 }
 
@@ -91,6 +103,27 @@ function renderTable(items: IssueAbstraction[]): void {
     );
   }
   console.log(`\n${items.length} records from ${items[0]?.project ?? 'repo'}. Source of truth: figma-plugin/screens/index.html.`);
+}
+
+/**
+ * Detailed view: for each record print its full ordered history (kind/at/by/
+ * note) and its linked ids, so "renders with full history" is demonstrable.
+ * The compact table above is unchanged — this only appears with --detail.
+ */
+function renderDetail(items: IssueAbstraction[]): void {
+  for (const i of items) {
+    console.log(`${i.priority.toUpperCase().padEnd(4)} ${i.type.padEnd(15)} ${i.id}`);
+    console.log(`    status ${i.status.padEnd(9)} project ${i.project}`);
+    console.log(`    source ${i.source.padEnd(8)} linked ${i.linked.length}`);
+    console.log('    history:');
+    for (const h of i.history) {
+      console.log(`      [${h.kind.padEnd(7)} ${h.at}] by ${h.by}: ${h.note}`);
+    }
+    if (i.linked.length) {
+      console.log(`    linked ids: ${i.linked.join(', ')}`);
+    }
+  }
+  console.log(`\n${items.length} record(s) shown with full history. Source of truth: figma-plugin/screens/index.html.`);
 }
 
 main().catch((err) => {

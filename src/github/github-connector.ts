@@ -136,8 +136,12 @@ export class GitHubConnector implements Connector {
     const ctx = { owner: this.config.owner, repo: this.config.repo };
     const abstractions: IssueAbstraction[] = [];
 
+    // `comments=100` expands each issue/PR's `comments` field from a bare
+    // COUNT to an array of up to 100 comment objects. Without it,
+    // historyFromComments() has nothing to expand and every issue normalizes
+    // to history = [Opened only]. Still a GET, still read-only, one request.
     const issues = await client.getArray<GitHubIssueLike[]>(
-      `/repos/${this.config.owner}/${this.config.repo}/issues?state=all&per_page=100`,
+      `/repos/${this.config.owner}/${this.config.repo}/issues?state=all&per_page=100&comments=100`,
       this.config.maxPages ?? 1,
     );
     for (const gh of issues) {
@@ -147,7 +151,7 @@ export class GitHubConnector implements Connector {
     }
 
     const prs = await client.getArray<GitHubIssueLike[]>(
-      `/repos/${this.config.owner}/${this.config.repo}/pulls?state=all&per_page=100`,
+      `/repos/${this.config.owner}/${this.config.repo}/pulls?state=all&per_page=100&comments=100`,
       this.config.maxPages ?? 1,
     );
     for (const gh of prs) {
@@ -169,8 +173,9 @@ export class GitHubConnector implements Connector {
   async fetchIssues(): Promise<IssueAbstraction[]> {
     const client = new GitHubClient({ token: this.config.token, userAgent: 'productops-copilot/0.1' });
     const ctx = { owner: this.config.owner, repo: this.config.repo };
+    // `comments=100` expands the comment thread (see fetch() for why).
     const issues = await client.getArray<GitHubIssueLike[]>(
-      `/repos/${this.config.owner}/${this.config.repo}/issues?state=all&per_page=100`,
+      `/repos/${this.config.owner}/${this.config.repo}/issues?state=all&per_page=100&comments=100`,
       this.config.maxPages ?? 1,
     );
     return issues.map((gh) => normalizeIssueLike(ctx, gh));
@@ -179,8 +184,9 @@ export class GitHubConnector implements Connector {
   async fetchPullRequests(): Promise<IssueAbstraction[]> {
     const client = new GitHubClient({ token: this.config.token, userAgent: 'productops-copilot/0.1' });
     const ctx = { owner: this.config.owner, repo: this.config.repo };
+    // `comments=100` expands the comment thread (see fetch() for why).
     const prs = await client.getArray<GitHubIssueLike[]>(
-      `/repos/${this.config.owner}/${this.config.repo}/pulls?state=all&per_page=100`,
+      `/repos/${this.config.owner}/${this.config.repo}/pulls?state=all&per_page=100&comments=100`,
       this.config.maxPages ?? 1,
     );
     return prs.map((gh) => normalizeIssueLike(ctx, gh));
